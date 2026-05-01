@@ -10,7 +10,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #f5fde8; color: #1a2a08; font-family: 'DM Mono', 'Courier New', monospace; min-height: 100vh; }
 
-  header { border-bottom: 2px solid #c8f07a; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; background: #edfac8; }
+  header { border-bottom: 2px solid #c8f07a; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; background: #edfac8; }
   .logo { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #1a2a08; }
   .logo span { color: #4a8a10; }
 
@@ -27,52 +27,61 @@
   #splash .icon { font-size: 40px; opacity: 0.3; margin-bottom: 16px; }
   #splash p { color: #6a9a30; font-size: 13px; line-height: 1.9; }
 
-  #tracker { padding: 20px 28px; display: none; }
+  #app { display: none; }
 
-  /* Date picker row */
-  .date-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding: 14px 16px; background: #edfac8; border-radius: 8px; border: 1px solid #c8f07a; }
-  .date-label { font-size: 11px; color: #4a8a10; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; white-space: nowrap; }
-  .date-display { font-size: 16px; color: #1a2a08; font-weight: 500; min-width: 140px; }
-  .date-nav { display: flex; gap: 6px; }
-  .date-nav button { background: #fff; border: 1px solid #c0e070; color: #4a8a10; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 0.1s; }
-  .date-nav button:hover { background: #c8f07a; border-color: #8acf30; }
-  input[type=date] { background: #fff; border: 1px solid #c0e070; color: #1a2a08; padding: 6px 10px; border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 12px; outline: none; }
-  input[type=date]:focus { border-color: #4a8a10; }
+  /* Week tabs */
+  .week-tabs { display: flex; gap: 6px; padding: 12px 28px 0; background: #edfac8; border-bottom: 2px solid #c8f07a; overflow-x: auto; }
+  .week-tab { padding: 8px 16px; font-family: 'DM Mono', monospace; font-size: 11px; border-radius: 6px 6px 0 0; cursor: pointer; border: 1px solid #c8f07a; border-bottom: none; background: #f5fde8; color: #6a9a30; white-space: nowrap; transition: all 0.1s; }
+  .week-tab.active { background: #c8f07a; color: #1a2a08; font-weight: 500; }
+  .week-tab:hover:not(.active) { background: #dff0b0; }
+  .week-tab-add { padding: 8px 12px; font-family: 'DM Mono', monospace; font-size: 16px; border-radius: 6px 6px 0 0; cursor: pointer; border: 1px dashed #8acf30; border-bottom: none; background: transparent; color: #8acf30; transition: all 0.1s; }
+  .week-tab-add:hover { background: #dff0b0; color: #4a8a10; }
 
-  .col-header { display: flex; align-items: center; gap: 6px; padding-bottom: 10px; border-bottom: 2px solid #c8f07a; margin-bottom: 4px; }
-  .col-task { flex: 1; min-width: 180px; font-size: 10px; color: #6a9a30; letter-spacing: 0.1em; text-transform: uppercase; }
+  /* Date row */
+  .date-row { display: flex; align-items: center; gap: 12px; padding: 12px 28px; background: #f0fad8; border-bottom: 1px solid #dff0b0; }
+  .date-label { font-size: 10px; color: #4a8a10; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; }
+  .date-display { font-size: 15px; color: #1a2a08; font-weight: 500; min-width: 120px; }
+  .date-nav button { background: #fff; border: 1px solid #c0e070; color: #4a8a10; width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.1s; }
+  .date-nav button:hover { background: #c8f07a; }
+  input[type=date] { background: #fff; border: 1px solid #c0e070; color: #1a2a08; padding: 5px 8px; border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 11px; outline: none; }
+
+  /* Tracker table */
+  #tracker { padding: 0 28px 20px; }
+  .col-header { display: flex; align-items: center; gap: 6px; padding: 10px 0 8px; border-bottom: 2px solid #c8f07a; margin-bottom: 2px; }
+  .col-task { flex: 1; min-width: 160px; font-size: 10px; color: #6a9a30; letter-spacing: 0.1em; text-transform: uppercase; }
   .col-cat { width: 120px; font-size: 10px; color: #6a9a30; letter-spacing: 0.1em; text-transform: uppercase; }
-  .col-day { width: 42px; text-align: center; font-size: 10px; letter-spacing: 0.08em; }
-  .col-sum { width: 42px; text-align: center; font-size: 10px; color: #6a9a30; }
+  .col-day { width: 40px; text-align: center; font-size: 10px; letter-spacing: 0.05em; }
+  .col-sum { width: 40px; text-align: center; font-size: 10px; color: #6a9a30; }
   .col-del { width: 24px; }
 
-  .task-row { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid #dff0b0; transition: background 0.1s; }
-  .task-row:hover { background: #edfac8; margin: 0 -28px; padding: 6px 28px; }
-  .task-name { flex: 1; min-width: 180px; font-size: 12px; color: #2a4a08; }
+  .task-row { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-bottom: 1px solid #dff0b0; }
+  .task-row:hover { background: #edfac8; margin: 0 -28px; padding: 5px 28px; }
+  .task-name { flex: 1; min-width: 160px; font-size: 12px; color: #2a4a08; }
   .task-name.new { color: #4a8a10; font-style: italic; }
-  .tag { width: 120px; font-size: 9px; padding: 2px 7px; border-radius: 20px; background: #dff0b0; border: 1px solid #b8e060; color: #3a6a10; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
+  .tag { width: 120px; font-size: 9px; padding: 2px 6px; border-radius: 20px; background: #dff0b0; border: 1px solid #b8e060; color: #3a6a10; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
 
-  input[type=number] { width: 42px; height: 34px; background: #fff; border: 1px solid #c0e070; color: #1a2a08; text-align: center; font-family: 'DM Mono', monospace; font-size: 12px; border-radius: 4px; outline: none; -moz-appearance: textfield; }
+  input[type=number] { width: 40px; height: 32px; background: #fff; border: 1px solid #c0e070; color: #1a2a08; text-align: center; font-family: 'DM Mono', monospace; font-size: 12px; border-radius: 4px; outline: none; -moz-appearance: textfield; }
   input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
   input[type=number]:focus { border-color: #4a8a10; background: #f5fde8; }
   input[type=number].today { border-color: #4a8a10; border-width: 2px; }
-  .fact-cell { width: 42px; text-align: center; font-size: 12px; font-weight: 500; }
+  .fact-cell { width: 40px; text-align: center; font-size: 12px; font-weight: 500; }
   .remove-btn { width: 24px; background: none; border: none; color: #c0d890; cursor: pointer; font-size: 15px; transition: color 0.1s; }
   .remove-btn:hover { color: #cc4444; }
+  .remove-btn.disabled { opacity: 0; pointer-events: none; }
 
-  .totals-row { display: flex; align-items: center; gap: 6px; padding: 10px 0 16px; border-top: 2px solid #c8f07a; }
-  .totals-label { flex: 1; min-width: 180px; font-size: 10px; color: #6a9a30; text-transform: uppercase; letter-spacing: 0.1em; }
+  .totals-row { display: flex; align-items: center; gap: 6px; padding: 8px 0 14px; border-top: 2px solid #c8f07a; }
+  .totals-label { flex: 1; min-width: 160px; font-size: 10px; color: #6a9a30; text-transform: uppercase; letter-spacing: 0.1em; }
   .totals-cat { width: 120px; }
-  .total-day { width: 42px; text-align: center; font-size: 12px; font-weight: 500; }
-  .total-sum { width: 42px; text-align: center; font-size: 14px; font-weight: 700; color: #2a6a05; }
+  .total-day { width: 40px; text-align: center; font-size: 12px; font-weight: 500; }
+  .total-sum { width: 40px; text-align: center; font-size: 14px; font-weight: 700; color: #2a6a05; }
 
-  .add-row { display: flex; gap: 8px; align-items: center; padding: 14px; background: #edfac8; border-radius: 8px; border: 1px solid #c8f07a; flex-wrap: wrap; margin-top: 8px; }
+  .add-row { display: flex; gap: 8px; align-items: center; padding: 12px; background: #edfac8; border-radius: 8px; border: 1px solid #c8f07a; flex-wrap: wrap; margin-top: 6px; }
   .add-label { font-size: 10px; color: #4a8a10; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
-  input[type=text] { background: #fff; border: 1px solid #c0e070; color: #1a2a08; padding: 7px 12px; border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 12px; outline: none; width: 220px; }
+  input[type=text] { background: #fff; border: 1px solid #c0e070; color: #1a2a08; padding: 6px 10px; border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 12px; outline: none; width: 200px; }
   input[type=text]:focus { border-color: #4a8a10; }
-  select { background: #fff; border: 1px solid #c0e070; color: #3a6a10; padding: 7px 10px; border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 11px; outline: none; }
+  select { background: #fff; border: 1px solid #c0e070; color: #3a6a10; padding: 6px 8px; border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 11px; outline: none; }
 
-  .save-area { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+  .save-area { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
   .save-hint { font-size: 10px; color: #6a9a30; }
   .msg { padding: 10px 14px; border-radius: 6px; font-size: 11px; margin-top: 10px; display: none; }
   .msg.error { background: #fff0f0; border: 1px solid #ffaaaa; color: #aa3333; }
@@ -84,7 +93,7 @@
 <header>
   <div>
     <div class="logo">TIME<span>LOG</span></div>
-    <div style="font-size:10px;color:#6a9a30;margin-top:3px;letter-spacing:0.1em;">plan_Vita Jan 2026</div>
+    <div style="font-size:10px;color:#6a9a30;margin-top:2px;letter-spacing:0.1em;">plan_Vita Jan 2026</div>
   </div>
   <div id="auth-section">
     <button class="btn-primary" onclick="signIn()">Connect Google</button>
@@ -96,61 +105,58 @@
   <p>Підключи Google акаунт щоб писати дані<br>прямо в plan_Vita Jan 2026</p>
 </div>
 
-<div id="tracker">
+<div id="app">
+  <!-- Week tabs -->
+  <div class="week-tabs" id="week-tabs"></div>
 
-  <!-- Date picker -->
+  <!-- Date row for active week -->
   <div class="date-row">
     <span class="date-label">Тиждень</span>
-    <div class="date-nav">
-      <button onclick="shiftWeek(-1)" title="Попередній тиждень">&#8592;</button>
-      <button onclick="shiftWeek(1)" title="Наступний тиждень">&#8594;</button>
+    <div class="date-nav" style="display:flex;gap:4px;">
+      <button onclick="shiftWeek(-1)">&#8592;</button>
+      <button onclick="shiftWeek(1)">&#8594;</button>
     </div>
     <div class="date-display" id="week-display">—</div>
-    <span style="font-size:10px;color:#8aba40;">понеділок</span>
-    <input type="date" id="date-picker" onchange="onDateChange(this.value)" style="margin-left:8px;">
+    <span style="font-size:10px;color:#8aba40;">пн</span>
+    <input type="date" id="date-picker" onchange="onDateChange(this.value)">
   </div>
 
-  <!-- Column headers -->
-  <div class="col-header">
-    <div class="col-task">Task</div>
-    <div class="col-cat">Category</div>
-    <div id="day-headers" style="display:flex;gap:6px;"></div>
-    <div class="col-sum">Σ</div>
-    <div class="col-del"></div>
+  <div id="tracker">
+    <div class="col-header">
+      <div class="col-task">Task</div>
+      <div class="col-cat">Category</div>
+      <div id="day-headers" style="display:flex;gap:6px;"></div>
+      <div class="col-sum">Σ</div>
+      <div class="col-del"></div>
+    </div>
+    <div id="task-list"></div>
+    <div class="totals-row">
+      <div class="totals-label">Total</div>
+      <div class="totals-cat"></div>
+      <div id="day-totals" style="display:flex;gap:6px;"></div>
+      <div class="total-sum" id="grand-total">-</div>
+      <div style="width:24px"></div>
+    </div>
+    <div class="add-row">
+      <span class="add-label">+ Нова задача</span>
+      <input type="text" id="new-task-name" placeholder="Назва задачі..." onkeydown="if(event.key==='Enter')addTask()">
+      <select id="new-task-cat">
+        <option>Inventory Mng.</option>
+        <option>GS</option>
+        <option>Team Management</option>
+        <option>Meetings &amp; Chats</option>
+        <option>Channels &amp; Prod.</option>
+        <option>Projects</option>
+      </select>
+      <button class="btn-sm" onclick="addTask()">Add</button>
+    </div>
+    <div class="save-area">
+      <button class="btn-primary" id="save-btn" onclick="saveToSheets()">Save to Google Sheets</button>
+      <span class="save-hint">Запише блок тижня в таблицю</span>
+    </div>
+    <div class="msg error" id="error-msg"></div>
+    <div class="msg success" id="success-msg">✓ Збережено в Google Sheets</div>
   </div>
-
-  <div id="task-list"></div>
-
-  <!-- Totals -->
-  <div class="totals-row">
-    <div class="totals-label">Total</div>
-    <div class="totals-cat"></div>
-    <div id="day-totals" style="display:flex;gap:6px;"></div>
-    <div class="total-sum" id="grand-total">-</div>
-    <div style="width:24px"></div>
-  </div>
-
-  <!-- Add new task -->
-  <div class="add-row">
-    <span class="add-label">+ Нова задача</span>
-    <input type="text" id="new-task-name" placeholder="Назва задачі..." onkeydown="if(event.key==='Enter')addTask()">
-    <select id="new-task-cat">
-      <option>Inventory Mng.</option>
-      <option>GS</option>
-      <option>Team Management</option>
-      <option>Meetings &amp; Chats</option>
-      <option>Channels &amp; Prod.</option>
-      <option>Projects</option>
-    </select>
-    <button class="btn-sm" onclick="addTask()">Add</button>
-  </div>
-
-  <div class="save-area">
-    <button class="btn-primary" id="save-btn" onclick="saveToSheets()">Save to Google Sheets</button>
-    <span class="save-hint">Запише новий блок тижня в кінець листа</span>
-  </div>
-  <div class="msg error" id="error-msg"></div>
-  <div class="msg success" id="success-msg">✓ Збережено в Google Sheets</div>
 </div>
 
 <script>
@@ -159,127 +165,196 @@ const SPREADSHEET_ID = "1GSXLrEMCRN8EHyqr6ar-D-4e5K7koOAgi36UE4Oy-vo";
 const SHEET_NAME = "plan_Vita Jan 2026";
 const SCOPES = "https://www.googleapis.com/auth/spreadsheets";
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const START_ROW = 406; // всі нові блоки починаються з цього рядка
+const STORAGE_KEY = "timelog_weeks_v2";
 
 const RECURRING = [
-  { name: "Meetings / prep",                                cat: "Meetings & Chats", plan: 10  },
-  { name: "Messengers",                                     cat: "Meetings & Chats", plan: 5   },
-  { name: "Self/Team Management",                           cat: "Team Management",  plan: 6   },
-  { name: "Retro / Planning",                               cat: "Team Management",  plan: 5   },
-  { name: "Inventory Management (planning, logistics, WH)", cat: "Inventory Mng.",   plan: 7   },
-  { name: "Cashflow planning",                              cat: "Inventory Mng.",   plan: 1   },
-  { name: "Invoicing & Billing",                            cat: "Inventory Mng.",   plan: 0.5 },
-  { name: "Existing Channels fulfillment / support",        cat: "Channels & Prod.", plan: 1   },
-  { name: "Existing Products support / compliance",         cat: "Channels & Prod.", plan: 1   },
-  { name: "GS",                                             cat: "GS",               plan: 0.5 },
-  { name: "Ad-hoc",                                         cat: "Meetings & Chats", plan: 1   },
-  { name: "Projects",                                       cat: "Projects",          plan: 2   },
+  { name: "Meetings / prep",                                cat: "Meetings & Chats", plan: 10,  isRecurring: true },
+  { name: "Messengers",                                     cat: "Meetings & Chats", plan: 5,   isRecurring: true },
+  { name: "Self/Team Management",                           cat: "Team Management",  plan: 6,   isRecurring: true },
+  { name: "Retro / Planning",                               cat: "Team Management",  plan: 5,   isRecurring: true },
+  { name: "Inventory Management (planning, logistics, WH)", cat: "Inventory Mng.",   plan: 7,   isRecurring: true },
+  { name: "Cashflow planning",                              cat: "Inventory Mng.",   plan: 1,   isRecurring: true },
+  { name: "Invoicing & Billing",                            cat: "Inventory Mng.",   plan: 0.5, isRecurring: true },
+  { name: "Existing Channels fulfillment / support",        cat: "Channels & Prod.", plan: 1,   isRecurring: true },
+  { name: "Existing Products support / compliance",         cat: "Channels & Prod.", plan: 1,   isRecurring: true },
+  { name: "GS",                                             cat: "GS",               plan: 0.5, isRecurring: true },
+  { name: "Ad-hoc",                                         cat: "Meetings & Chats", plan: 1,   isRecurring: true },
+  { name: "Projects",                                       cat: "Projects",          plan: 2,   isRecurring: true },
 ];
 
 let token = null;
-let tasks = RECURRING.map((t,i) => ({ ...t, id: i, hours: Array(7).fill(""), isNew: false }));
-let nextId = RECURRING.length;
-let selectedMonday = getThisMonday();
+let weeksData = {};
+let activeWeekKey = null;
+let nextId = 1000;
 
-// --- Date logic ---
-function getThisMonday() {
-  const d = new Date();
-  d.setHours(0,0,0,0);
-  const day = d.getDay();
-  const diff = day === 0 ? -6 : 1 - day;
-  d.setDate(d.getDate() + diff);
-  return d;
+function saveToStorage() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(weeksData)); } catch(e) {}
+}
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) weeksData = JSON.parse(raw);
+  } catch(e) { weeksData = {}; }
 }
 
-function getMondayOfDate(dateStr) {
+function getThisMonday() {
+  const d = new Date(); d.setHours(0,0,0,0);
+  const day = d.getDay();
+  d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day));
+  return d;
+}
+function getMondayOf(dateStr) {
   const d = new Date(dateStr + 'T00:00:00');
   const day = d.getDay();
-  const diff = day === 0 ? -6 : 1 - day;
-  d.setDate(d.getDate() + diff);
+  d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day));
   return d;
 }
-
-function fmtDate(d) {
-  return String(d.getMonth()+1).padStart(2,'0') + '/' + String(d.getDate()).padStart(2,'0') + '/' + d.getFullYear();
-}
-
-function fmtDateForInput(d) {
+function dateToKey(d) {
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 }
-
-function fmtDateLabel(d) {
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  return String(d.getDate()).padStart(2,'0') + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+function keyToDate(key) {
+  return new Date(key + 'T00:00:00');
 }
-
-function getTodayDayIdx() {
+function fmtUS(d) {
+  return (d.getMonth()+1) + '/' + d.getDate() + '/' + d.getFullYear();
+}
+function fmtInputDate(d) {
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function fmtLabel(d) {
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+}
+function getTodayIdx(weekKey) {
   const today = new Date(); today.setHours(0,0,0,0);
-  const mon = new Date(selectedMonday);
+  const mon = keyToDate(weekKey);
   for(let i=0;i<7;i++) {
     const d = new Date(mon); d.setDate(d.getDate()+i);
-    if(d.getTime() === today.getTime()) return i;
+    if(d.getTime()===today.getTime()) return i;
   }
   return -1;
 }
 
-function updateWeekDisplay() {
-  document.getElementById('week-display').textContent = fmtDateLabel(selectedMonday);
-  document.getElementById('date-picker').value = fmtDateForInput(selectedMonday);
-  renderDayHeaders();
-  renderTasks();
+function ensureWeek(key) {
+  if('weeksData[key]) {
+    weeksData[key] = {
+      tasks: RECURRING.map((t,i) => ({ ...t, id: i, hours: Array(7).fill('') })),
+      saved: false
+    };
+    saveToStorage();
+  }
+}
+
+function addWeek(mondayDate) {
+  const key = dateToKey(mondayDate);
+  ensureWeek(key);
+  activeWeekKey = key;
+  renderWeekTabs();
+  renderActiveWeek();
+  saveToStorage();
+}
+
+function switchWeek(key) {
+  activeWeekKey = key;
+  renderWeekTabs();
+  renderActiveWeek();
 }
 
 function shiftWeek(dir) {
-  selectedMonday = new Date(selectedMonday);
-  selectedMonday.setDate(selectedMonday.getDate() + dir * 7);
-  updateWeekDisplay();
+  if(!activeWeekKey) return;
+  const d = keyToDate(activeWeekKey);
+  d.setDate(d.getDate() + dir*7);
+  addWeek(d);
 }
 
 function onDateChange(val) {
   if(!val) return;
-  selectedMonday = getMondayOfDate(val);
-  updateWeekDisplay();
+  addWeek(getMondayOf(val));
 }
 
-// --- Day headers ---
-function renderDayHeaders() {
-  const todayIdx = getTodayDayIdx();
-  const dhEl = document.getElementById('day-headers');
-  dhEl.innerHTML = '';
-  DAYS.forEach((d,i) => {
-    const el = document.createElement('div');
-    el.className = 'col-day';
-    const dayDate = new Date(selectedMonday);
-    dayDate.setDate(dayDate.getDate() + i);
-    el.innerHTML = `<div>${d.toUpperCase()}</div><div style="font-size:9px;margin-top:1px;">${dayDate.getDate()}</div>`;
-    el.style.color = i === todayIdx ? '#2a6a05' : '#6a9a30';
-    el.style.fontWeight = i === todayIdx ? '700' : '400';
-    dhEl.appendChild(el);
+function renderWeekTabs() {
+  const el = document.getElementById('week-tabs');
+  const sortedKeys = Object.keys(weeksData).sort();
+  el.innerHTML = '';
+  sortedKeys.forEach(key => {
+    const d = keyToDate(key);
+    const tab = document.createElement('button');
+    tab.className = 'week-tab' + (key === activeWeekKey ? ' active' : '');
+    tab.textContent = fmtUS(d);
+    if(weeksData[key].saved) tab.style.opacity = '0.7';
+    tab.onclick = () => switchWeek(key);
+    el.appendChild(tab);
   });
-  const dtEl = document.getElementById('day-totals');
-  dtEl.innerHTML = '';
+  const addBtn = document.createElement('button');
+  addBtn.className = 'week-tab-add';
+  addBtn.textContent = '+';
+  addBtn.title = 'Додати тиждень';
+  addBtn.onclick = () => {
+    const keys = Object.keys(weeksData).sort();
+    let nextMonday;
+    if(keys.length > 0) {
+      const lastKey = keys[keys.length-1];
+      nextMonday = keyToDate(lastKey);
+      nextMonday.setDate(nextMonday.getDate()+7);
+    } else {
+      nextMonday = getThisMonday();
+    }
+    addWeek(nextMonday);
+  };
+  el.appendChild(addBtn);
+}
+
+function renderActiveWeek() {
+  if(!activeWeekKey) return;
+  const d = keyToDate(activeWeekKey);
+  document.getElementById('week-display').textContent = fmtLabel(d);
+  document.getElementById('date-picker').value = fmtInputDate(d);
+  renderDayHeaders();
+  renderTasks();
+}
+
+function renderDayHeaders() {
+  const todayIdx = getTodayIdx(activeWeekKey);
+  const el = document.getElementById('day-headers');
+  el.innerHTML = '';
+  DAYS.forEach((day,i) => {
+    const dayDate = new Date(keyToDate(activeWeekKey));
+    dayDate.setDate(dayDate.getDate()+i);
+    const div = document.createElement('div');
+    div.className = 'col-day';
+    div.innerHTML = `<div>${day.toUpperCase()}</div><div style="font-size:9px;margin-top:1px;">${dayDate.getDate()}</div>`;
+    div.style.color = i===todayIdx ? '#2a6a05' : '#6a9a30';
+    div.style.fontWeight = i===todayIdx ? '700' : '400';
+    el.appendChild(div);
+  });
+  const dt = document.getElementById('day-totals');
+  dt.innerHTML = '';
   DAYS.forEach(() => {
-    const el = document.createElement('div');
-    el.className = 'total-day';
-    el.style.color = '#aacf80';
-    el.textContent = '-';
-    dtEl.appendChild(el);
+    const div = document.createElement('div');
+    div.className = 'total-day';
+    div.style.color = '#aacf80';
+    div.textContent = '-';
+    dt.appendChild(div);
   });
 }
 
 function renderTasks() {
-  const todayIdx = getTodayDayIdx();
+  if(!activeWeekKey) return;
+  const todayIdx = getTodayIdx(activeWeekKey);
+  const tasks = weeksData[activeWeekKey].tasks;
   const list = document.getElementById('task-list');
   list.innerHTML = '';
   tasks.forEach(task => {
+    const fact = task.hours.reduce((s,h)=>s+(parseFloat(h)||0),0);
     const row = document.createElement('div');
     row.className = 'task-row';
-    const fact = task.hours.reduce((s,h)=>s+(parseFloat(h)||0),0);
     row.innerHTML = `
-      <div class="task-name${task.isNew?'[ new':''}">${task.name}</div>
+      <div class="task-name${task.isRecurring?'':' new'}">${task.name}</div>
       <div><span class="tag">${task.cat}</span></div>
-      ${DAYS.map((_,i) => `<input type="number" class="col-day${i===todayIdx?' today':''}" min="0" max="24" step="0.5" value="${task.hours[i]}" placeholder="" oninput="updateHours(${task.id},${i},this.value)">`).join('')}
+      ${DAYS.map((_,i)=>`<input type="number" class="col-day${i===todayIdx?' today':''}" min="0" max="24" step="0.5" value="${task.hours[i]}" placeholder="" oninput="updateHours(${task.id},${i},this.value)">`).join('')}
       <div class="fact-cell" id="fact-${task.id}" style="color:${fact>0?'#2a6a05':'#aacf80'}">${fact||'-'}</div>
-      <button class="remove-btn" onclick="removeTask(${task.id})">í</button>
+      <button class="remove-btn${task.isRecurring?' disabled':''}" onclick="${task.isRecurring?'':'removeTask('+task.id+')'}" title="${task.isRecurring?'':'Видалити'}">×</button>
     `;
     list.appendChild(row);
   });
@@ -287,36 +362,41 @@ function renderTasks() {
 }
 
 function updateHours(id, dayIdx, val) {
-  const t = tasks.find(t=>t.id===id);
+  if(!activeWeekKey) return;
+  const t = weeksData[activeWeekKey].tasks.find(t=>t.id===id);
   if(t) t.hours[dayIdx] = val;
   const fact = t.hours.reduce((s,h)=>s+(parseFloat(h)||0),0);
-  const factEl = document.getElementById('fact-'+id);
-  if(factEl) { factEl.textContent = fact||'-'; factEl.style.color = fact?'#2a6a05':'#aacf80'; }
+  const el = document.getElementById('fact-'+id);
+  if(el) { el.textContent = fact||'-'; el.style.color = fact?'#2a6a05':'#aacf80'; }
   updateTotals();
+  saveToStorage();
 }
 
 function updateTotals() {
+  if(!activeWeekKey) return;
+  const tasks = weeksData[activeWeekKey].tasks;
   const tots = DAYS.map((_,i) => tasks.reduce((s,t)=>s+(parseFloat(t.hours[i])||0),0));
   const dtEls = document.getElementById('day-totals').children;
-  tots.forEach((t,i) => {
-    dtEls[i].textContent = t||'-';
-    dtEls[i].style.color = t?'#2a6a05':'#aacf80';
-  });
+  tots.forEach((t,i)=>{ dtEls[i].textContent=t||'-'; dtEls[i].style.color=t?'#2a6a05':'#aacf80'; });
   const grand = tots.reduce((s,t)=>s+t,0);
   document.getElementById('grand-total').textContent = grand||'-';
 }
 
 function addTask() {
+  if(!activeWeekKey) return;
   const name = document.getElementById('new-task-name').value.trim();
   if(!name) return;
   const cat = document.getElementById('new-task-cat').value;
-  tasks.push({ name, cat, plan: 0, id: nextId++, hours: Array(7).fill(''), isNew: true });
+  weeksData[activeWeekKey].tasks.push({ name, cat, plan:0, id: nextId++, hours: Array(7).fill(''), isRecurring: false });
   document.getElementById('new-task-name').value = '';
+  saveToStorage();
   renderTasks();
 }
 
 function removeTask(id) {
-  tasks = tasks.filter(t=>t.id!==id);
+  if(!activeWeekKey) return;
+  weeksData[activeWeekKey].tasks = weeksData[activeWeekKey].tasks.filter(t=>t.id!==id);
+  saveToStorage();
   renderTasks();
 }
 
@@ -324,13 +404,11 @@ function signIn() {
   const btn = document.querySelector('#auth-section button');
   btn.disabled = true; btn.textContent = 'Connecting...';
   const client = google.accounts.oauth2.initTokenClient({
-    client_id: CLIENT_ID,
-    scope: SCOPES,
+    client_id: CLIENT_ID, scope: SCOPES,
     callback: (resp) => {
       if(resp.error) {
-        showError('Помилка авторизації: ' + resp.error);
-        btn.disabled = false; btn.textContent = 'Connect Google';
-        return;
+        showError('Помилка авторизації: '+resp.error);
+        btn.disabled=false; btn.textContent='Connect Google'; return;
       }
       token = resp.access_token;
       document.getElementById('auth-section').innerHTML = `
@@ -338,9 +416,8 @@ function signIn() {
         <button class="btn-secondary" onclick="signOut()" style="margin-left:8px;">Sign out</button>
       `;
       document.getElementById('splash').style.display = 'none';
-      document.getElementById('tracker').style.display = 'block';
-      selectedMonday = getThisMonday();
-      updateWeekDisplay();
+      document.getElementById('app').style.display = 'block';
+      initApp();
     }
   });
   client.requestAccessToken();
@@ -350,62 +427,122 @@ function signOut() {
   token = null;
   document.getElementById('auth-section').innerHTML = `<button class="btn-primary" onclick="signIn()">Connect Google</button>`;
   document.getElementById('splash').style.display = 'block';
-  document.getElementById('tracker').style.display = 'none';
+  document.getElementById('app').style.display = 'none';
+}
+
+function initApp() {
+  loadFromStorage();
+  const thisMonday = getThisMonday();
+  const key = dateToKey(thisMonday);
+  ensureWeek(key);
+  activeWeekKey = key;
+  const keys = Object.keys(weeksData).sort();
+  if(keys.length > 0 && !keys.includes(activeWeekKey)) {
+    activeWeekKey = keys[keys.length-1];
+  }
+  renderWeekTabs();
+  renderActiveWeek();
 }
 
 async function saveToSheets() {
-  if(!token) return;
+  if(!token || !activeWeekKey) return;
   const btn = document.getElementById('save-btn');
-  btn.disabled = true; btn.textContent = 'Saving...';
+  btn.disabled=true; btn.textContent='Saving...';
   hideMessages();
-  const dateStr = fmtDate(selectedMonday);
-  const filledTasks = tasks.filter(t => t.hours.some(h => h !== '' && parseFloat(h) > 0));
+
+  const weekData = weeksData[activeWeekKey];
+  const mondayDate = keyToDate(activeWeekKey);
+  const dateStr = fmtUS(mondayDate);
+
+  const filledTasks = weekData.tasks.filter(t=>t.hours.some(h=>h!==''&&parseFloat(h)>0));
   if(!filledTasks.length) {
-    showError('Немає даних для збереження. Введи хоча б одну годинс.');
-    btn.disabled = false; btn.textContent = 'Save to Google Sheets';
-    return;
+    showError('Немає даних для збереження.');
+    btn.disabled=false; btn.textContent='Save to Google Sheets'; return;
   }
+
   try {
-    const res = await fetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SHEET_NAME)}!A:A`,
+    const readRes = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SHEET_NAME)}!A:N`,
       { headers: { Authorization: `Bearer ${token}` } }
     );
-    const data = await res.json();
-    if(data.error) throw new Error(data.error.message);
-    const nextRow = (data.values?.length||0) + 1;
+    const readData = await readRes.json();
+    if(readData.error) throw new Error(readData.error.message);
+
+    const allRows = readData.values || [];
+    const totalRows = allRows.length;
+    let insertRow = Math.max(totalRows + 1, START_ROW);
+
+    const mondayTs = mondayDate.getTime();
+    let foundPosition = false;
+
+    for(let i = START_ROW - 1; i < allRows.length; i++) {
+      const row = allRows[i];
+      const cellC = row && row[2] ? String(row[2]).replace(/^'/,'').trim() : '';
+      if(!cellC) continue;
+      const parts = cellC.split('/');
+      if(parts.length !== 3) continue;
+      const rowDate = new Date(parseInt(parts[2]), parseInt(parts[0])-1, parseInt(parts[1]));
+      if(isNaN(rowDate.getTime())) continue;
+      if(rowDate.getTime() > mondayTs) {
+        let blockStart = i;
+        while(blockStart > START_ROW-1 && allRows[blockStart-1] && allRows[blockStart-1].some(c=>c)) {
+          blockStart--;
+        }
+        insertRow = blockStart + 1;
+        foundPosition = true;
+        break;
+      }
+    }
+
     const tots = DAYS.map((_,i) => filledTasks.reduce((s,t)=>s+(parseFloat(t.hours[i])||0),0));
     const grandTotal = tots.reduce((s,t)=>s+t,0);
     const totalPlan = filledTasks.reduce((s,t)=>s+(t.plan||0),0);
-    const rows = [
+
+    const blockRows = [
       ['','','','','','','','','','','','','',''],
-      ['','', dateStr, 'Task','Plan','Mon','Tue','Wed','Thu','Fri','Sat','Sun','Fact','Description / Comments'],
+      ['','', dateStr, 'Task','Plan','Mon','Tue','Wed','Thu','Fri','Sat','Sun','Fact','Description / Comments / Avb hours'],
       ...filledTasks.map(t => {
         const fact = t.hours.reduce((s,h)=>s+(parseFloat(h)||0),0);
-        return [t.cat, '', "'" + dateStr, t.name, t.plan||'', ...t.hours.map(h => h===''?'':parseFloat(h)||''), fact||'', ''];
+        return [t.cat, '', dateStr, t.name, t.plan||'', ...t.hours.map(h=>h===''?'':parseFloat(h)||''), fact||'', ''];
       }),
       ['','','','','','','','','','','','','',''],
       ['','','','Total:',totalPlan,...tots.map(t=>t||''),grandTotal,'']
     ];
+
+    const numRows = blockRows.length;
+    const insertRowIdx = insertRow - 1;
+
+    if(foundPosition && insertRow <= totalRows) {
+      const insertRes = await fetch(
+        `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}:batchUpdate`,
+        { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ requests: [{ insertDimension: { range: { sheetId: 0, dimension: 'ROWS', startIndex: insertRowIdx, endIndex: insertRowIdx + numRows }, inheritFromBefore: false } }] }) }
+      );
+      const insertData = await insertRes.json();
+      if(insertData.error) throw new Error(insertData.error.message);
+    }
+
+    const range = `${SHEET_NAME}!A${insertRow}:N${insertRow+numRows-1}`;
     const writeRes = await fetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SHEET_NAME)}!A${nextRow}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
-      { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ values: rows }) }
+      `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(range)}?valueInputOption=USER_ENTERED`,
+      { method: 'PUT', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ values: blockRows }) }
     );
     const writeData = await writeRes.json();
     if(writeData.error) throw new Error(writeData.error.message);
+
+    weeksData[activeWeekKey].saved = true;
+    saveToStorage();
+    renderWeekTabs();
     showSuccess();
-    tasks = tasks.map(t => ({ ...t, hours: Array(7).fill('') }));
-    renderTasks();
+
   } catch(e) {
-    showError('Помилка: ' + e.message);
+    showError('Помилка: '+e.message);
   }
-  btn.disabled = false; btn.textContent = 'Save to Google Sheets';
+  btn.disabled=false; btn.textContent='Save to Google Sheets';
 }
 
 function showError(msg) { const el=document.getElementById('error-msg'); el.textContent=msg; el.style.display='block'; }
 function showSuccess() { document.getElementById('success-msg').style.display='block'; setTimeout(()=>document.getElementById('success-msg').style.display='none',4000); }
 function hideMessages() { document.getElementById('error-msg').style.display='none'; document.getElementById('success-msg').style.display='none'; }
-
-selectedMonday = getThisMonday();
 </script>
 </body>
 </html>
