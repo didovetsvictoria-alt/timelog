@@ -237,7 +237,7 @@ function getTodayIdx(weekKey) {
 }
 
 function ensureWeek(key) {
-  if('weeksData[key]) {
+  if(!weeksData[key]) {
     weeksData[key] = {
       tasks: RECURRING.map((t,i) => ({ ...t, id: i, hours: Array(7).fill('') })),
       saved: false
