@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIMELOG</title>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0f0f0f; color: #e8e8e0; font-family: 'DM Mono', 'Courier New', monospace; min-height: 100vh; }
+
+  header { border-bottom: 1px solid #1a1a1a; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .logo span { color: #c8f07a; }
+  .week-label { font-size: 10px; color: #444; letter-spacing: 0.1em; margin-top: 3px; }
+
+  #auth-section { display: flex; align-items: center; gap: 12px; }
+  .connected-badge { font-size: 11px; color: #4a7a1a; background: #1a2a10; padding: 4px 10px; border-radius: 20px; border: 1px solid #2a4a1a; }
+
+  .btn-primary { background: #c8f07a; color: #0f0f0f; border: none; padding: 10px 24px; font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; border-radius: 6px; cursor: pointer; transition: all 0.15s; letter-spacing: 0.05em; }
+  .btn-primary:hover { background: #d4f795; }
+  .btn-primary:disabled { background: #333; color: #666; cursor: default; }
+  .btn-secondary { background: transparent; color: #666; border: 1px solid #2a2a2a; padding: 8px 14px; font-family: 'DM Mono', monospace; font-size: 11px; border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+  .btn-secondary:hover { border-color: #444; color: #aaa; }
+  .btn-sm { background: transparent; color: #444; border: 1px solid #222; padding: 5px 10px; font-family: 'DM Mono', monospace; font-size: 11px; border-radius: 4px; cursor: pointer; transition: all 0.1s; }
+  .btn-sm:hover { border-color: #c8f07a; color: #c8f07a; }
+
+  #splash { padding: 60px 28px; text-align: center; }
+  #splash .icon { font-size: 40px; opacity: 0.2; margin-bottom: 16px; }
+  #splash p { color: #555; font-size: 13px; line-height: 1.9; }
+
+  #tracker { padding: 20px 28px; display: none; }
+
+  .col-header { display: flex; align-items: center; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid #1e1e1e; margin-bottom: 4px; }
+  .col-task { flex: 1; min-width: 180px; font-size: 10px; color: #444; letter-spacing: 0.1em; text-transform: uppercase; }
+  .col-cat { width: 110px; font-size: 10px; color: #444; letter-spacing: 0.1em; text-transform: uppercase; }
+  .col-day { width: 42px; text-align: center; font-size: 10px; letter-spacing: 0.08em; }
+  .col-sum { width: 42px; text-align: center; font-size: 10px; color: #444; letter-spacing: 0.08em; }
+  .col-del { width: 24px; }
+
+  .task-row { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid #141414; transition: background 0.1s; }
+  .task-row:hover { background: #111; margin: 0 -28px; padding: 6px 28px; }
+  .task-name { flex: 1; min-width: 180px; font-size: 12px; color: #c0c0b8; }
+  .task-name.new { color: #c8f07a88; }
+  .tag { width: 110px; font-size: 9px; padding: 2px 7px; border-radius: 20px; background: #1a1a1a; border: 1px solid #2a2a2a; color: #666; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
+
+  input[type=number] { width: 42px; height: 34px; background: #1a1a1a; border: 1px solid #242424; color: #e8e8e0; text-align: center; font-family: 'DM Mono', monospace; font-size: 12px; border-radius: 4px; outline: none; -moz-appearance: textfield; }
+  input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type=number]:focus { border-color: #c8f07a55; background: #1a2410; }
+  input[type=number].today { border-color: #c8f07a33; }
+  input[type=number]:not(:placeholder-shown):not([value=""]) { color: #c8f07a; background: #161e0c; }
+  .fact-cell { width: 42px; text-align: center; font-size: 12px; }
+  .remove-btn { width: 24px; background: none; border: none; color: #2a2a2a; cursor: pointer; font-size: 15px; transition: color 0.1s; }
+  .remove-btn:hover { color: #ff5555; }
+
+  .totals-row { display: flex; align-items: center; gap: 6px; padding: 10px 0 16px; border-top: 1px solid #1e1e1e; }
+  .totals-label { flex: 1; min-width: 180px; font-size: 10px; color: #444; text-transform: uppercase; letter-spacing: 0.1em; }
+  .totals-cat { width: 110px; }
+  .total-day { width: 42px; text-align: center; font-size: 12px; font-weight: 500; }
+  .total-sum { width: 42px; text-align: center; font-size: 13px; font-weight: 500; color: #c8f07a; }
+
+  .add-row { display: flex; gap: 8px; align-items: center; padding: 14px; background: #111; border-radius: 8px; border: 1px solid #1a1a1a; flex-wrap: wrap; }
+  .add-label { font-size: 10px; color: #555; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 4px; }
+  input[type=text] { background: #1a1a1a; border: 1px solid #2a2a2a; color: #e8e8e0; padding: 7px 12px; border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 12px; outline: none; width: 220px; }
+  input[type=text]:focus { border-color: #c8f07a33; }
+  select { background: #1a1a1a; border: 1px solid #2a2a2a; color: #888; padding: 7px 10px; border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 11px; outline: none; }
+
+  .save-area { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+  .save-hint { font-size: 10px; color: #444; }
+  .msg { padding: 10px 14px; border-radius: 6px; font-size: 11px; margin-top: 10px; display: none; }
+  .msg.error { background: #1a0808; border: 1px solid #ff333322; color: #ff8888; }
+  .msg.success { background: #0a1a08; border: 1px solid #c8f07a22; color: #c8f07a; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">TIME<span>LOG</span></div>
+    <div class="week-label" id="week-label">завантаження...</div>
+  </div>
+  <div id="auth-section">
+    <button class="btn-primary" id="connect-btn" onclick="signIn()">Connect Google</button>
+  </div>
+</header>
+
+<div id="splash">
+  <div class="icon">⏱</div>
+  <p>Підключи Google акаунт щоб писати дані<br>прямо в план_Vita Jan 2026</p>
+</div>
+
+<div id="tracker">
+  <div class="col-header">
+    <div class="col-task">Task</div>
+    <div class="col-cat">Category</div>
+    <div id="day-headers"></div>
+    <div class="col-sum">Σ</div>
+    <div class="col-del"></div>
+  </div>
+
+  <div id="task-list"></div>
+
+  <div class="totals-row" id="totals-row">
+    <div class="totals-label">Total</div>
+    <div class="totals-cat"></div>
+    <div id="day-totals" style="display:flex;gap:6px;"></div>
+    <div class="total-sum" id="grand-total">-</div>
+    <div style="width:24px"></div>
+  </div>
+
+  <div class="add-row" style="margin-top:8px;">
+    <span class="add-label">+ Нова задача</span>
+    <input type="text" id="new-task-name" placeholder="Назва задачі..." onkeydown="if(event.key==='Enter')addTask()">
+    <select id="new-task-cat">
+      <option>Inventory Mng.</option>
+      <option>GS</option>
+      <option>Team Management</option>
+      <option>Meetings &amp; Chats</option>
+      <option>Channels &amp; Prod.</option>
+      <option>Projects</option>
+    </select>
+    <button class="btn-sm" onclick="addTask()">Add</button>
+  </div>
+
+  <div class="save-area">
+    <button class="btn-primary" id="save-btn" onclick="saveToSheets()">Save to Google Sheets</button>
+    <span class="save-hint">Запис у plan_Vita Jan 2026</span>
+  </div>
+  <div class="msg error" id="error-msg"></div>
+  <div class="msg success" id="success-msg">✓ Збережено в Google Sheets</div>
+</div>
+
+<script>
+const CLIENT_ID = "760185612876-l56tfalu177a5isv6an12rj3srm7eau7.apps.googleusercontent.com";
+const SPREADSHEET_ID = "1GSXLrEMCRN8EHyqr6ar-D-4e5K7koOAgi36UE4Oy-vo";
+const SHEET_NAME = "plan_Vita Jan 2026";
+const SCOPES = "https://www.googleapis.com/auth/spreadsheets";
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+const RECURRING = [
+  { name: "Meetings / prep", cat: "Meetings & Chats", plan: 10 },
+  { name: "Messengers", cat: "Meetings & Chats", plan: 5 },
+  { name: "Self/Team Management", cat: "Team Management", plan: 6 },
+  { name: "Retro / Planning", cat: "Team Management", plan: 5 },
+  { name: "Inventory Management (planning, logistics, WH)", cat: "Inventory Mng.", plan: 7 },
+  { name: "Cashflow planning", cat: "GS", plan: 1 },
+  { name: "Invoicing & Billing", cat: "GS", plan: 0.5 },
+  { name: "Existing Channels fulfillment / support", cat: "Channels & Prod.", plan: 1 },
+  { name: "Existing Products support / compliance", cat: "Channels & Prod.", plan: 1 },
+  { name: "GS", cat: "GS", plan: 0.5 },
+  { name: "Ad-hoc", cat: "Team Management", plan: 1 },
+  { name: "Projects", cat: "Projects", plan: 2 },
+];
+
+let token = null;
+let tasks = RECURRING.map((t,i) => ({ ...t, id: i, hours: Array(7).fill(""), isNew: false }));
+let nextId = RECURRING.length;
+
+function getWeekStart() {
+  const d = new Date();
+  const day = d.getDay();
+  const diff = day === 0 ? -6 : 1 - day;
+  d.setDate(d.getDate() + diff);
+  return d;
+}
+function fmtDate(d) {
+  return String(d.getMonth()+1).padStart(2,'0') + '/' + String(d.getDate()).padStart(2,'0') + '/' + d.getFullYear();
+}
+function getTodayIdx() {
+  const d = new Date().getDay();
+  return d === 0 ? 6 : d - 1;
+}
+
+const todayIdx = getTodayIdx();
+const weekStart = getWeekStart();
+document.getElementById('week-label').textContent = 'WEEK OF ' + fmtDate(weekStart) + ' / ' + SHEET_NAME;
+
+// Day headers
+const dhEl = document.getElementById('day-headers');
+dhEl.style.cssText = 'display:flex;gap:6px;';
+DAYS.forEach((d,i) => {
+  const el = document.createElement('div');
+  el.className = 'col-day';
+  el.textContent = d.toUpperCase();
+  el.style.color = i === todayIdx ? '#c8f07a' : '#444';
+  if(i === todayIdx) el.style.fontWeight = '500';
+  dhEl.appendChild(el);
+});
+
+// Day totals placeholders
+const dtEl = document.getElementById('day-totals');
+DAYS.forEach(() => {
+  const el = document.createElement('div');
+  el.className = 'total-day';
+  el.style.color = '#333';
+  el.textContent = '-';
+  dtEl.appendChild(el);
+});
+
+function renderTasks() {
+  const list = document.getElementById('task-list');
+  list.innerHTML = '';
+  tasks.forEach(task => {
+    const row = document.createElement('div');
+    row.className = 'task-row';
+    row.innerHTML = `
+      <div class="task-name${task.isNew?' new':''}">${task.name}</div>
+      <div><span class="tag">${task.cat}</span></div>
+      ${DAYS.map((_,i) => `<input type="number" class="col-day${i===todayIdx?' today':''}" min="0" max="24" step="0.5" value="${task.hours[i]}" placeholder="" data-task="${task.id}" data-day="${i}" oninput="updateHours(${task.id},${i},this.value)">`).join('')}
+      <div class="fact-cell" id="fact-${task.id}" style="color:${task.hours.some(h=>h!=='')? '#c8f07a':'#333'}">${task.hours.reduce((s,h)=>s+(parseFloat(h)||0),0)||'-'}</div>
+      <button class="remove-btn" onclick="removeTask(${task.id})">×</button>
+    `;
+    list.appendChild(row);
+  });
+  updateTotals();
+}
+
+function updateHours(id, dayIdx, val) {
+  const t = tasks.find(t=>t.id===id);
+  if(t) t.hours[dayIdx] = val;
+  const fact = t.hours.reduce((s,h)=>s+(parseFloat(h)||0),0);
+  const factEl = document.getElementById('fact-'+id);
+  if(factEl) { factEl.textContent = fact || '-'; factEl.style.color = fact ? '#c8f07a' : '#333'; }
+  updateTotals();
+}
+
+function updateTotals() {
+  const tots = DAYS.map((_,i) => tasks.reduce((s,t)=>s+(parseFloat(t.hours[i])||0),0));
+  const dtEls = document.getElementById('day-totals').children;
+  tots.forEach((t,i) => {
+    dtEls[i].textContent = t || '-';
+    dtEls[i].style.color = t ? '#c8f07a' : '#333';
+  });
+  const grand = tots.reduce((s,t)=>s+t,0);
+  document.getElementById('grand-total').textContent = grand || '-';
+}
+
+function addTask() {
+  const name = document.getElementById('new-task-name').value.trim();
+  if(!name) return;
+  const cat = document.getElementById('new-task-cat').value;
+  tasks.push({ name, cat, plan: 0, id: nextId++, hours: Array(7).fill(''), isNew: true });
+  document.getElementById('new-task-name').value = '';
+  renderTasks();
+}
+
+function removeTask(id) {
+  tasks = tasks.filter(t=>t.id!==id);
+  renderTasks();
+}
+
+function signIn() {
+  const btn = document.getElementById('connect-btn');
+  btn.disabled = true; btn.textContent = 'Connecting...';
+  const client = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: SCOPES,
+    callback: (resp) => {
+      if(resp.error) {
+        showError('Помилка авторизації: ' + resp.error);
+        btn.disabled = false; btn.textContent = 'Connect Google';
+        return;
+      }
+      token = resp.access_token;
+      document.getElementById('auth-section').innerHTML = `
+        <span class="connected-badge">● connected</span>
+        <button class="btn-secondary" onclick="signOut()">Sign out</button>
+      `;
+      document.getElementById('splash').style.display = 'none';
+      document.getElementById('tracker').style.display = 'block';
+      renderTasks();
+    }
+  });
+  client.requestAccessToken();
+}
+
+function signOut() {
+  token = null;
+  document.getElementById('auth-section').innerHTML = `<button class="btn-primary" id="connect-btn" onclick="signIn()">Connect Google</button>`;
+  document.getElementById('splash').style.display = 'block';
+  document.getElementById('tracker').style.display = 'none';
+}
+
+async function saveToSheets() {
+  if(!token) return;
+  const btn = document.getElementById('save-btn');
+  btn.disabled = true; btn.textContent = 'Saving...';
+  hideMessages();
+
+  const rows = tasks
+    .filter(t => t.hours.some(h => h !== '' && parseFloat(h) > 0))
+    .map(t => {
+      const fact = t.hours.reduce((s,h)=>s+(parseFloat(h)||0),0);
+      return [t.cat, '', fmtDate(weekStart), t.name, t.plan||'', ...t.hours.map(h=>h===''?'':parseFloat(h)||''), fact||'', ''];
+    });
+
+  if(!rows.length) {
+    showError('Немає даних для збереження. Введи хоча б одну годину.');
+    btn.disabled = false; btn.textContent = 'Save to Google Sheets';
+    return;
+  }
+
+  try {
+    const res = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SHEET_NAME)}!A:A`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    const data = await res.json();
+    if(data.error) throw new Error(data.error.message);
+    const nextRow = (data.values?.length||0) + 1;
+
+    const writeRes = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SHEET_NAME)}!A${nextRow}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ values: rows })
+      }
+    );
+    const writeData = await writeRes.json();
+    if(writeData.error) throw new Error(writeData.error.message);
+
+    showSuccess();
+  } catch(e) {
+    showError('Помилка: ' + e.message);
+  }
+  btn.disabled = false; btn.textContent = 'Save to Google Sheets';
+}
+
+function showError(msg) { const el=document.getElementById('error-msg'); el.textContent=msg; el.style.display='block'; }
+function showSuccess() { document.getElementById('success-msg').style.display='block'; setTimeout(()=>document.getElementById('success-msg').style.display='none',3000); }
+function hideMessages() { document.getElementById('error-msg').style.display='none'; document.getElementById('success-msg').style.display='none'; }
+</script>
+</body>
+</html>
